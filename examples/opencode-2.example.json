@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "tommyapi": {
+      "name": "TommyAPI",
+      "env": ["TOMMYAPI_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://tommyapi.com/v1"
+      },
+      "models": {
+        "kimi-k3": {
+          "name": "Kimi K3"
+        }
+      }
+    }
+  }
+}

@@ -14,6 +14,18 @@ Ask for 100 boxes. One vendor has a 120-unit minimum. Another has the lowest uni
 
 For [TommyAPI setup](https://tommyapi.com/en/?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=examples_setup), the base URL above is for clients that append the API path. A field expecting the full Chat Completions endpoint takes `https://tommyapi.com/v1/chat/completions`. Calls are metered. Some routes may fall back to DeepSeek, so don't use the requested model ID alone to attribute a benchmark.
 
+## OpenCode 2: why does the same URL fail in a different client?
+
+A field labeled **full endpoint** may need `/v1/chat/completions`. In this [OpenCode 2 example](examples/opencode-2.example.json), `baseURL` stops at `https://tommyapi.com/v1`. The client adds the rest.
+
+Run `opencode --version` first. Version 2 uses `providers` (plural). For 1.x, [compare the two formats](https://tommyapi.com/docs/opencode/?utm_source=github&utm_medium=referral&utm_campaign=ta_dec27&utm_content=gh_examples_oc) before copying any settings.
+
+1. Merge the `tommyapi` entry into `providers` in your existing `opencode.json` or `opencode.jsonc`. Keep any other providers.
+2. Set `TOMMYAPI_API_KEY` in the environment that launches OpenCode. Keep the key out of the file and out of Git.
+3. Restart OpenCode and look for **TommyAPI → Kimi K3** in `/models`. A listing alone doesn't confirm that a request will succeed.
+
+The sample passes [OpenCode's JSON schema](https://opencode.ai/config.json). It's for text chat. Check [Kimi K3 rates](https://tommyapi.com/model/kimi-k3/?utm_source=github&utm_medium=referral&utm_campaign=ta_dec27&utm_content=gh_examples_price) before sending a message. Use a separate test to check image input or tool calls.
+
 ## Claude Code
 
 ```bash
