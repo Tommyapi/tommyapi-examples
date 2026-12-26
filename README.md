@@ -6,6 +6,14 @@ Small, copy-paste examples for using [TommyAPI](https://tommyapi.com/en/), a pay
 - Anthropic format: `https://tommyapi.com`
 - Model list and per-model prices: https://tommyapi.com/models/
 
+## Can your model compare three supplier quotes?
+
+Ask for 100 boxes. One vendor has a 120-unit minimum. Another has the lowest unit price but hasn't quoted freight. Then change one detail: that vendor ships in cartons of 24. Does your assistant revise its answer?
+
+[Run the two-turn test and check the math](https://tommyapi.com/examples/quote-check/quote-test-en.txt?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=examples_case) or [use the JSONL test cases](examples/quotes.jsonl) in your own evals. The data is synthetic. You can use any provider.
+
+For [TommyAPI setup](https://tommyapi.com/en/?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=examples_setup), the base URL above is for clients that append the API path. A field expecting the full Chat Completions endpoint takes `https://tommyapi.com/v1/chat/completions`. Calls are metered. Some routes may fall back to DeepSeek, so don't use the requested model ID alone to attribute a benchmark.
+
 ## Claude Code
 
 ```bash
