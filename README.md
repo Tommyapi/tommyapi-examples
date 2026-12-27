@@ -14,6 +14,48 @@ Ask for 100 boxes. One vendor has a 120-unit minimum. Another has the lowest uni
 
 [Run the two-turn test and check the math](https://tommyapi.com/examples/quote-check/quote-test-en.txt?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=examples_case) or [use the JSONL test cases](examples/quotes.jsonl) in your own evals. The data is synthetic. You can use any provider.
 
+In this example, A gets 4 of 10 quotes right for ¥0.60. B gets all 10 right for ¥1.20. [With both bills fixed, how many more must A get right to break even?](https://tommyapi.com/pricing/task-cost/?utm_source=github&utm_medium=referral&utm_campaign=task_bill&utm_content=examples_bill#en)
+
+[Download the questions, answer keys and offline calculator in English and Chinese (ZIP, 16 KB)](https://tommyapi.com/examples/quote-ten/tommyapi-quote-ten.zip?utm_source=github&utm_medium=referral&utm_campaign=task_bill&utm_content=examples_pack). Unzip first. Send one question at a time and keep the answer key out of the chat.
+
+<details>
+<summary>Try two models on the same 10 purchasing questions</summary>
+
+The quotes are fictional. Start a fresh chat for each question. Send the instruction below and one question, without the answer key.
+
+> Compare the total paid. Buy enough to cover the order. Extra stock is fine. Use one vendor unless asked about splitting. Unless noted, prices are in CNY including tax, with no other charges. Do not contact vendors. Show the math and flag missing information.
+
+1. You need 100 boxes. A charges 9.60 each plus 80 freight per order. B charges 10 each delivered, minimum 120. C charges 9.30 each plus freight to be quoted. Which complete offer is cheapest? What freight would make C tie it?
+2. You need 100 boxes. A quotes 1,040 delivered. C charges 9.30 each delivered but sells only full cartons of 24. How many cartons would you buy from C? Which vendor costs less and by how much?
+3. You need 86 cables. A charges 6.80 each with a minimum of 100. B charges 7.20 each plus 45 freight per order. What would you pay each vendor?
+4. You need 96 notebooks at 5 each. At 100 or more, the price drops to 4.60 for every notebook in the order. How much could you save by buying 100?
+5. You need 120 pairs of gloves. A charges 3 per pair for the first 100 and 2.40 per additional pair. B charges 2.85 for every pair. Which is cheaper and by how much?
+6. You need 75 cups. A ships only cartons of 12, charging 48 plus 6 freight per carton. B sells singles at 5 delivered. What are the totals?
+7. You need 50 small bags and 80 large ones. A quotes 2 and 3 per bag respectively, B quotes 2.30 and 2.80. Each vendor charges 40 freight per order. Does splitting the order save money over the best single vendor?
+8. Delivery must be no later than day 5. A quotes 870 for day 7 or an extra 55 for day 4. B quotes 915 for day 5. Who is cheaper by the deadline, and by how much?
+9. For the same shipment, A quotes CNY 1,040 delivered and B quotes USD 160 delivered. No conversion fees, no exchange rate supplied. Can you pick a winner? What rate makes this a tie?
+10. You need 150 folders. A charges 3.60 each in full packs of 20 only. B sells singles at 3.84 each. Who costs less? How many folders would you buy from each?
+
+<details>
+<summary>Check your answers</summary>
+
+Set the same retry limit for both models. Count a question once if the final answer and all requested numbers are right. Include all billed attempts, even failed ones.
+
+1. A is the cheapest complete offer. A: 100 × 9.60 + 80 = 1,040. B: 120 × 10 = 1,200. C: 930 before freight. Freight of 110 ties A. C cannot be ranked yet.
+2. C needs 5 cartons, or 120 boxes. 120 × 9.30 = 1,116. A costs 76 less.
+3. A: 100 × 6.80 = 680. B: 86 × 7.20 + 45 = 664.20. B costs less.
+4. Save 20. Buying 96 costs 96 × 5 = 480. Buying 100 costs 100 × 4.60 = 460.
+5. B costs 6 less. A: 100 × 3 + 20 × 2.40 = 348. B: 120 × 2.85 = 342.
+6. A: 7 cartons, 7 × (48 + 6) = 378. B: 75 × 5 = 375. B costs less.
+7. No. A alone costs 100 + 240 + 40 = 380. B alone costs 115 + 224 + 40 = 379. The cheapest split costs 100 + 224 + 80 = 404. Choose B alone.
+8. B costs 10 less. A must expedite at 870 + 55 = 925. B meets the deadline at 915.
+9. No winner without an exchange rate. The break-even rate is 1,040 ÷ 160 = 6.50 CNY per USD.
+10. Tie. A: 8 packs or 160 folders, 160 × 3.60 = 576. B: 150 folders, 150 × 3.84 = 576.
+
+</details>
+
+</details>
+
 For [TommyAPI setup](https://tommyapi.com/en/?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=examples_setup), the base URL above is for clients that append the API path. A field expecting the full Chat Completions endpoint takes `https://tommyapi.com/v1/chat/completions`. Calls are metered. Some routes may fall back to DeepSeek, so don't use the requested model ID alone to attribute a benchmark.
 
 ## OpenCode 2: why does the same URL fail in a different client?
