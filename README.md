@@ -56,6 +56,34 @@ Set the same retry limit for both models. Count a question once if the final ans
 
 </details>
 
+<details>
+<summary>Would you split an order for 100 mugs? Try this with or without a skill.</summary>
+
+> I need exactly 40 red mugs and 60 blue ones. I can use one supplier for both colors or one per color. A charges 4 per red mug and 6 per blue one. Shipping is 40, waived on goods worth at least 500. B charges 6 for red and 4 for blue. Shipping is 50, waived at 450. Prices are in CNY, tax included. Both can deliver on time. No other charges. What would I pay for each of the four combinations? At what shipping price for blue mugs alone would B make the split tie? When would the split win?
+
+<details>
+<summary>Check the four bills</summary>
+
+B alone costs 480. A alone costs 520. Both qualify for free shipping. Red from A and blue from B costs 160 + 40 + 240 + 50 = 490. The reverse costs 240 + 50 + 360 + 40 = 690. Picking the lowest unit prices saves 80 on mugs but adds 90 in freight. If B charges 40 to ship just the blue mugs, the split ties. At 35 it wins by 5.
+
+</details>
+
+[Read the supplier quote skill](skills/supplier-quote-review/SKILL.md) or just paste the question above into a fresh chat. Use fictional quotes or remove identifying details. The skill is plain text. You can use any provider. Your usual model charges may apply.
+
+With Git and Node.js, preview the skill without installing it:
+
+```sh
+npx skills@1.12.2 add Tommyapi/tommyapi-examples --list --no-telemetry
+```
+
+To copy it into a Codex project, run this from the project directory and check the destination before confirming:
+
+```sh
+npx skills@1.12.2 add Tommyapi/tommyapi-examples --skill supplier-quote-review -a codex -p --copy --no-telemetry
+```
+
+</details>
+
 For [TommyAPI setup](https://tommyapi.com/en/?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=examples_setup), the base URL above is for clients that append the API path. A field expecting the full Chat Completions endpoint takes `https://tommyapi.com/v1/chat/completions`. Calls are metered. Some routes may fall back to DeepSeek, so don't use the requested model ID alone to attribute a benchmark.
 
 ## OpenCode 2: why does the same URL fail in a different client?
