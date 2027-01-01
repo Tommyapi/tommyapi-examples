@@ -6,6 +6,10 @@ Small, copy-paste examples for using [TommyAPI](https://tommyapi.com/en/), a pay
 - Anthropic format: `https://tommyapi.com`
 - Model list and per-model prices: https://tommyapi.com/models/
 
+[Estimate the cost of a batch](https://tommyapi.com/en/?utm_source=github&utm_medium=referral&utm_campaign=first_call&utm_content=examples_cost) before signing up. There is no starting balance. The calculator runs without a key. A real request can cost money. Some text routes can fall back to DeepSeek during an outage.
+
+If your first call fails, [check the variable name and the error message](#problems) before trying again.
+
 ## Can your model compare three supplier quotes?
 
 Ask for 100 boxes. One vendor has a 120-unit minimum. Another has the lowest unit price but hasn't quoted freight. Then change one detail: that vendor ships in cartons of 24. Does your assistant revise its answer?
@@ -127,12 +131,20 @@ Set `TOMMYAPI_KEY` first. Pick a model from the catalog.
 
 ## Topping up with USDT
 
-In the console wallet choose USDT as the payment method. The checkout page shows the exact amount and a receiving address. TRON (TRC-20) is the default, and Ethereum, BNB Chain and Polygon are available through "switch network". Send the exact amount shown including decimals, since that is how the transfer is matched to the order. Credit arrives after on-chain confirmations, usually a few minutes on TRON.
-
-The console shows balances in CNY. 1 USDT buys 6.6 CNY of credit.
+[Check the current billing instructions](https://tommyapi.com/en/#usdt) and use the amount and network shown on your own order. If a payment has not appeared, contact support before sending another one.
 
 ## Problems
 
-Upstream models go down now and then. Status is in the catalog, and failed requests are not billed. If a transfer does not show up, email the transaction hash and your account email to 743222251@qq.com.
+401 after copying a working example? The three scripts in `examples/` read `TOMMYAPI_KEY`. The OpenCode example and the [web quickstart](https://tommyapi.com/en/?utm_source=github&utm_medium=referral&utm_campaign=first_call&utm_content=examples_code#quick) read `TOMMYAPI_API_KEY`. Check which name the process sees, without printing the value. Check that your client adds `/v1` only once.
+
+403 with money still in the account? Pause automatic retries. If you just paid, check the order before paying again. Read the response body, not just the HTTP status.
+
+| Message | What to check |
+| --- | --- |
+| `用户额度不足` | Account balance. A long chat can cost more than the remaining balance. |
+| `令牌额度不足` | The spending limit on this specific key. |
+| No mention of quota | Model ID and permissions. A 403 by itself does not mean you need to pay. |
+
+[Open the balance or key checks](https://tommyapi.com/support/?utm_source=github&utm_medium=referral&utm_campaign=first_call&utm_content=examples_help#error-403) (sign-in required for account details). If you need help, share the time, model ID, request path and redacted error with [support](https://tommyapi.com/support/#contact). Never post your key or request headers. Check the [service status](https://tommyapi.com/status/) for outages.
 
 MIT licensed.
