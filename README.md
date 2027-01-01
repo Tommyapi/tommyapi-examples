@@ -10,6 +10,23 @@ Small, copy-paste examples for using [TommyAPI](https://tommyapi.com/en/), a pay
 
 If your first call fails, [check the variable name and the error message](#problems) before trying again.
 
+Will 10 yuan cover 50 documents?
+--------------------------------
+
+At five requests per document and CNY 0.036 per request, the first 250 cost CNY 9. You can afford 27 more at the same length. The 28th extra request puts you over budget.
+
+Try [the planner](examples/team_check.py) with Python 3.10+ from the repository root. The example uses the January 1, 2027 default rates for `gpt-6.3-astra`, 2,000 input and 500 output tokens per request, no cache or tools. It never asks for a key.
+
+```sh
+python examples/team_check.py --extra 27
+python examples/team_check.py --extra 28 --json
+python examples/team_check.py --live --model kimi-k3 --extra 30
+```
+
+Only `--live` reads the public status and catalog. It won't test a key or enforce a limit. An over-budget estimate exits with code 3, invalid input or a failed lookup with 2. The script prints both an SDK base URL and the full Chat Completions endpoint. For a 403, check whether the message names your account balance, the key's spending limit or model permissions before paying again.
+
+[WorkBuddy 地址怎么填？报「用户额度不足」和「令牌额度不足」分别查哪里？](docs/team-check.zh.md)
+
 ## Can your model compare three supplier quotes?
 
 Ask for 100 boxes. One vendor has a 120-unit minimum. Another has the lowest unit price but hasn't quoted freight. Then change one detail: that vendor ships in cartons of 24. Does your assistant revise its answer?
