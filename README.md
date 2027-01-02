@@ -107,17 +107,28 @@ npx skills@1.12.2 add Tommyapi/tommyapi-examples --skill supplier-quote-review -
 
 For [TommyAPI setup](https://tommyapi.com/en/?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=examples_setup), the base URL above is for clients that append the API path. A field expecting the full Chat Completions endpoint takes `https://tommyapi.com/v1/chat/completions`. Calls are metered. Some routes may fall back to DeepSeek, so don't use the requested model ID alone to attribute a benchmark.
 
-## OpenCode 2: why does the same URL fail in a different client?
+OpenCode 2: why does the same URL fail in a different client?
+-------------------------------------------------------------
 
-A field labeled **full endpoint** may need `/v1/chat/completions`. In this [OpenCode 2 example](examples/opencode-2.example.json), `baseURL` stops at `https://tommyapi.com/v1`. The client adds the rest.
+We deliberately put the full chat endpoint in `baseURL` to see if OpenCode would flag the mistake. Both OpenCode 2.6.7 and 2.7.0 still listed the model. They also listed it with no key in an offline container. Check the version first. On 2.x the second command shows which model OpenCode picked up from the file. It can't test the address or sign you in.
 
-Run `opencode --version` first. Version 2 uses `providers` (plural). For 1.x, [compare the two formats](https://tommyapi.com/docs/opencode/?utm_source=github&utm_medium=referral&utm_campaign=ta_dec27&utm_content=gh_examples_oc) before copying any settings.
+```sh
+opencode --version
+opencode models --standalone
+```
 
-1. Merge the `tommyapi` entry into `providers` in your existing `opencode.json` or `opencode.jsonc`. Keep any other providers.
-2. Set `TOMMYAPI_API_KEY` in the environment that launches OpenCode. Keep the key out of the file and out of Git.
-3. Restart OpenCode and look for **TommyAPI → Kimi K3** in `/models`. A listing alone doesn't confirm that a request will succeed.
+| Pick one file | Look for this line |
+| --- | --- |
+| [GPT-6.3 Astra](examples/opencode-2.astra.json) · same file as the web guide | `tommyapi/gpt-6.3-astra` |
+| [Kimi K3](examples/opencode-2.example.json) · original sample | `tommyapi/kimi-k3` |
 
-The sample passes [OpenCode's JSON schema](https://opencode.ai/config.json). It's for text chat. Check [Kimi K3 rates](https://tommyapi.com/model/kimi-k3/?utm_source=github&utm_medium=referral&utm_campaign=ta_dec27&utm_content=gh_examples_price) before sending a message. Use a separate test to check image input or tool calls.
+For 2.x, merge just `providers.tommyapi` into your existing `opencode.json` or `opencode.jsonc`. Keep the other providers. For 1.x, [check the older format](https://tommyapi.com/docs/opencode/?utm_source=github&utm_medium=referral&utm_campaign=oc_setup&utm_content=oc_intro#v1).
+
+Use `https://tommyapi.com/v1` in this field. OpenCode supplies the rest of the chat path. Set `TOMMYAPI_API_KEY` in the shell that launches OpenCode. The Python chat scripts in this repo use a different name, `TOMMYAPI_KEY`. Never put your key in a file you share.
+
+[中文实测：有模型名，为什么还会报 401？](docs/opencode-preflight.zh.md) · [Check a CNY 10 budget](https://tommyapi.com/pricing/compare/?utm_source=github&utm_medium=referral&utm_campaign=oc_setup&utm_content=oc_en_budget#budget) · [OpenCode provider docs](https://opencode.ai/docs/providers/)
+
+To test the two sample files locally, run `python tests/test_opencode_samples.py` from the repo root. This checks the sample fields and links. It sends no prompts. Live chat is billed. Test images and tool calls separately.
 
 ## Claude Code
 
